@@ -9,4 +9,10 @@ namespace System
             return $"v{version.Major}.{version.Minor}.{version.Build}";
         }
     }
+
+
+}
+namespace System.Runtime.CompilerServices
+{
+    internal static class IsExternalInit { }
 }

@@ -30,7 +30,7 @@ namespace RevitDBExplorer
 
         public Application()
         {
-            AppDomain.CurrentDomain.AssemblyResolve += CurrentDomain_AssemblyResolve;
+          //  AppDomain.CurrentDomain.AssemblyResolve += CurrentDomain_AssemblyResolve;
         }
 
         private System.Reflection.Assembly CurrentDomain_AssemblyResolve(object sender, ResolveEventArgs args)
@@ -50,12 +50,12 @@ namespace RevitDBExplorer
             UIApplication = application.GetUIApplication();
             RDSController = new RDSController(application.MainWindowHandle, this);
 
-            var panel = application.CreateRibbonPanel("Explorer");
-            var cmdType = typeof(Command);
-            var pushButtonData = new PushButtonData(cmdType.FullName, "Revit\r\nExplorer", cmdType.Assembly.Location, cmdType.FullName);
-            pushButtonData.Image = new BitmapImage(new Uri("pack://application:,,,/RevitDBExplorer;component/Resources/RDBE.Icon.16.png", UriKind.RelativeOrAbsolute));
-            pushButtonData.LargeImage = new BitmapImage(new Uri("pack://application:,,,/RevitDBExplorer;component/Resources/RDBE.Icon.32.png", UriKind.RelativeOrAbsolute));
-            panel.AddItem(pushButtonData);
+            //var panel = application.CreateRibbonPanel("Explorer");
+            //var cmdType = typeof(Command);
+            //var pushButtonData = new PushButtonData(cmdType.FullName, "Revit\r\nExplorer", cmdType.Assembly.Location, cmdType.FullName);
+            //pushButtonData.Image = new BitmapImage(new Uri("pack://application:,,,/RevitDBExplorer;component/Resources/RDBE.Icon.16.png", UriKind.RelativeOrAbsolute));
+            //pushButtonData.LargeImage = new BitmapImage(new Uri("pack://application:,,,/RevitDBExplorer;component/Resources/RDBE.Icon.32.png", UriKind.RelativeOrAbsolute));
+            //panel.AddItem(pushButtonData);
 
             ExternalExecutor.CreateExternalEvent();
             MemberAccessorFactory.Init();
@@ -67,7 +67,7 @@ namespace RevitDBExplorer
             EventMonitor.Register(application);
             EventListener.Register(application);
 
-            ApplicationModifyTab.Init(panel.GetRibbonPanel(), AppSettings.Default.AddRDBECmdToModifyTab);
+           // ApplicationModifyTab.Init(panel.GetRibbonPanel(), AppSettings.Default.AddRDBECmdToModifyTab);
 
             application.Idling += Application_Idling;
             UIApplication.ViewActivated += UIApplication_ViewActivated;
